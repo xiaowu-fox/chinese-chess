@@ -88,10 +88,10 @@
         break;
       }
       case 'A': {
+        // 士在九宫相邻斜点之间走一步（行列各 ±1），相邻斜点之间没有其他交叉点，无塞心
         [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([dr, dc]) => {
-          const nr = r + dr * 2, nc = c + dc * 2;
+          const nr = r + dr, nc = c + dc;
           if (!inPalace(color, nr, nc)) return;
-          if (board[r + dr][c + dc]) return; // 塞士心（斜点有子）
           tryAdd(nr, nc);
         });
         break;
@@ -261,6 +261,23 @@
     return isInCheck(board, color) ? 'check' : 'playing';
   }
 
+  // 教学局面解析：10 行各 9 字符，大写红 KAEHRCP，小写黑 kaehrcp，'.' 为空
+  function parseSetup(lines) {
+    const map = {
+      K: 'rK', A: 'rA', E: 'rE', H: 'rH', R: 'rR', C: 'rC', P: 'rP',
+      k: 'bK', a: 'bA', e: 'bE', h: 'bH', r: 'bR', c: 'bC', p: 'bP'
+    };
+    const b = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+    lines.forEach((line, r) => {
+      const chars = line.replace(/\s/g, '');
+      for (let c = 0; c < COLS && c < chars.length; c++) {
+        const ch = chars[c];
+        if (map[ch]) b[r][c] = map[ch];
+      }
+    });
+    return b;
+  }
+
   function countPieces(board) {
     const count = { r: 0, b: 0 };
     board.forEach(row => row.forEach(p => { if (p) count[p[0]]++; }));
@@ -296,7 +313,7 @@
   global.ChessEngine = {
     ROWS, COLS, NAMES, CN_NUM,
     inBoard, colorOf, typeOf, enemyOf, inPalace, ownHalf,
-    initialBoard, cloneBoard, findKing,
+    initialBoard, cloneBoard, findKing, parseSetup,
     getPieceMoves, isInCheck, kingsFacing,
     generateLegalMoves, makeMove, undoMove, applyMove,
     getStatus, countPieces, toChineseNotation
