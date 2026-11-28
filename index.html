@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国象棋 · 在线对弈与教学</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>中国象棋</h1>
+      <nav class="nav">
+        <button class="nav-btn active" data-page="pve">人机对战</button>
+        <button class="nav-btn" data-page="pvp">人人对战</button>
+        <button class="nav-btn" data-page="teach">新手指南</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 人机对战 -->
+    <section id="page-pve" class="page active">
+      <div class="board-wrap">
+        <canvas id="canvas-pve"></canvas>
+      </div>
+      <aside class="side-panel">
+        <div class="status-card">
+          <p id="status-text" class="status-text">红方 · 轮到你走棋</p>
+        </div>
+
+        <div class="control-group">
+          <h3>难度</h3>
+          <select id="select-level">
+            <option value="easy">入门（会犯错，适合新手）</option>
+            <option value="medium" selected>业余（搜索三步）</option>
+            <option value="hard">高手（搜索四步）</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <h3>执子</h3>
+          <label class="radio-line"><input type="radio" name="side" value="r" checked> 执红先行</label>
+          <label class="radio-line"><input type="radio" name="side" value="b"> 执黑后行</label>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-new-pve" class="primary-btn">新开一局</button>
+          <button id="btn-undo-pve" class="normal-btn">悔棋</button>
+          <button id="btn-flip-pve" class="normal-btn">翻转视角</button>
+          <button id="btn-mute" class="normal-btn">🔊 音效开</button>
+        </div>
+
+        <div class="control-group log-group">
+          <h3>走棋记录</h3>
+          <ul id="move-log" class="move-log"></ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 人人对战 -->
+    <section id="page-pvp" class="page">
+      <div class="board-wrap">
+        <canvas id="canvas-pvp"></canvas>
+      </div>
+      <aside class="side-panel">
+        <div class="status-card">
+          <p id="status-text-pvp" class="status-text">本地双人，红方先行</p>
+        </div>
+        <div class="btn-group">
+          <button id="btn-new-pvp" class="primary-btn">新开一局</button>
+          <button id="btn-undo-pvp" class="normal-btn">悔棋</button>
+        </div>
+        <div class="control-group log-group">
+          <h3>走棋记录</h3>
+          <ul id="move-log-pvp" class="move-log"></ul>
+        </div>
+        <p class="hint-text">两人共用一台设备，轮流在棋盘上走棋。</p>
+      </aside>
+    </section>
+
+    <!-- 新手指南 -->
+    <section id="page-teach" class="page">
+      <div class="teach-layout">
+        <div class="teach-articles">
+          <article class="teach-card">
+            <h2>一、棋盘与棋子</h2>
+            <p>棋盘由 <strong>9 条竖线、10 条横线</strong> 相交而成，共 90 个交叉点，棋子就落在交叉点上。中间空白地带称为“楚河汉界”；双方底线中央各有一个带斜线的“米”字区域，称为<strong>九宫</strong>，是帅（将）和仕（士）的活动范围。</p>
+            <p>棋子分红、黑两方，各 16 枚，共 32 枚。红方：帅 1、仕 2、相 2、马 2、车 2、炮 2、兵 5；黑方：将 1、士 2、象 2、马 2、车 2、炮 2、卒 5。对局由红方先走，双方轮流各走一着。</p>
+          </article>
+
+          <article class="teach-card">
+            <h2>二、怎样算赢</h2>
+            <ul>
+              <li><strong>将死：</strong>一方正在被将军，且没有任何合法走法可以化解，即被将死，对方获胜。</li>
+              <li><strong>困毙：</strong>一方虽未被将军，但所有棋子都没有合法走法可走，称为困毙，同样判负。</li>
+              <li><strong>将军：</strong>一方棋子下一步要吃掉对方帅（将），称为“将军”。被将军的一方必须立即“应将”化解。</li>
+            </ul>
+          </article>
+
+          <article class="teach-card">
+            <h2>三、常用术语</h2>
+            <ul class="term-list">
+              <li><b>蹩马腿：</b>马走日字时，直走方向紧邻处有子挡住，则该方向不能走。</li>
+              <li><b>塞象眼：</b>象走田字时，田字中心有子，则该方向不能走。</li>
+              <li><b>炮架：</b>炮吃子时必须隔一个棋子，这个棋子叫炮架。</li>
+              <li><b>过河：</b>兵卒越过楚河汉界，之后可左右横走。</li>
+              <li><b>白脸将：</b>红帅黑将不得在无遮挡的同一直线上照面。</li>
+              <li><b>应将：</b>被将军时通过移动、垫子、吃子等方式化解威胁。</li>
+            </ul>
+          </article>
+
+          <article class="teach-card">
+            <h2>四、交互演示</h2>
+            <p>点击下方按钮选择棋子，再点击棋盘上的棋子，绿色圆点表示可以走到的位置，红色圆圈表示可以吃掉的棋子。</p>
+            <div id="demo-buttons" class="demo-buttons"></div>
+            <p id="teach-tip" class="teach-tip"></p>
+          </article>
+        </div>
+
+        <div class="teach-board">
+          <div class="board-wrap">
+            <canvas id="canvas-teach"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 结果弹窗 -->
+  <div id="result-overlay" class="result-overlay">
+    <div class="result-box">
+      <h2 id="result-title">将 死！</h2>
+      <p id="result-winner"></p>
+      <button id="result-close" class="primary-btn">知道了</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>纯前端实现 · 支持人机对战 / 人人对战 / 走法教学</p>
+  </footer>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
